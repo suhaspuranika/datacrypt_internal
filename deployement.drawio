@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Customer Deployment Architecture">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10">
+      <root>
+
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Dataprowess -->
+        <mxCell id="dp"
+        value="DATAPROWESS&#10;&#10;Provides&#10;• Docker Images (ACR)&#10;• LICENSE_KEY.json&#10;• DATAPROWESS_PUBLIC_KEY_PEM&#10;• docker-compose.yml&#10;• .env.example"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="60" y="70" width="290" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Customer -->
+        <mxCell id="cust"
+        value="Customer Deployment"
+        style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffffff;"
+        vertex="1" parent="1">
+          <mxGeometry x="470" y="40" width="930" height="720" as="geometry"/>
+        </mxCell>
+
+        <!-- Env -->
+        <mxCell id="env"
+        value=".env&#10;&#10;Customer Configures&#10;• PostgreSQL&#10;• Azure AD&#10;• Azure Storage&#10;• SMTP&#10;• AWS S3 (Optional)&#10;• Gemini API (Optional)"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;"
+        vertex="1" parent="cust">
+          <mxGeometry x="30" y="40" width="280" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend -->
+        <mxCell id="backend"
+        value="Backend Container&#10;&#10;Reads&#10;LICENSE_KEY.json&#10;Public Key&#10;Connects to Database"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;"
+        vertex="1" parent="cust">
+          <mxGeometry x="360" y="60" width="220" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Celery -->
+        <mxCell id="celery"
+        value="Celery Worker&#10;&#10;Uses Redis&#10;Reads License"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;"
+        vertex="1" parent="cust">
+          <mxGeometry x="640" y="60" width="220" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Postgres -->
+        <mxCell id="db"
+        value="PostgreSQL"
+        style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;"
+        vertex="1" parent="cust">
+          <mxGeometry x="390" y="350" width="170" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Redis -->
+        <mxCell id="redis"
+        value="Redis"
+        style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;"
+        vertex="1" parent="cust">
+          <mxGeometry x="680" y="350" width="170" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Azure Storage -->
+        <mxCell id="storage"
+        value="Azure Storage"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;"
+        vertex="1" parent="cust">
+          <mxGeometry x="180" y="520" width="180" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Azure AD -->
+        <mxCell id="aad"
+        value="Azure AD"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;"
+        vertex="1" parent="cust">
+          <mxGeometry x="430" y="520" width="180" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- SMTP -->
+        <mxCell id="smtp"
+        value="SMTP"
+        style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;"
+        vertex="1" parent="cust">
+          <mxGeometry x="680" y="520" width="180" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- ACR Arrow -->
+        <mxCell id="a1" edge="1" source="dp" target="backend" parent="1"
+        style="endArrow=block;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a2" edge="1" source="env" target="backend" parent="cust"
+        style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a3" edge="1" source="env" target="celery" parent="cust"
+        style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a4" edge="1" source="backend" target="db" parent="cust"
+        style="endArrow=block;"/>
+        
+        <mxCell id="a5" edge="1" source="celery" target="redis" parent="cust"
+        style="endArrow=block;"/>
+
+        <mxCell id="a6" edge="1" source="backend" target="storage" parent="cust"
+        style="endArrow=block;"/>
+
+        <mxCell id="a7" edge="1" source="backend" target="aad" parent="cust"
+        style="endArrow=block;"/>
+
+        <mxCell id="a8" edge="1" source="backend" target="smtp" parent="cust"
+        style="endArrow=block;"/>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

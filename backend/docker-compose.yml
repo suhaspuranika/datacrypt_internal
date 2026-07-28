@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  portal:
+    build: .
+    container_name: datacrypta_portal
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Override with your real values or use a .env file
+      DATABASE_URL: sqlite+aiosqlite:///./data/datacrypta_portal.db
+      SECRET_KEY: change-me-in-production
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: "480"
+      RSA_PRIVATE_KEY_PATH: /app/keys/private.pem
+      RSA_PUBLIC_KEY_PATH: /app/keys/public.pem
+      HEARTBEAT_API_KEY: change-me-heartbeat-key
+      CORS_ORIGINS: "http://localhost:5173,https://portal.dataprowess.com"
+      LOG_LEVEL: INFO
+      FIRST_SUPERADMIN_EMAIL: admin@dataprowess.com
+      FIRST_SUPERADMIN_PASSWORD: Admin@1234
+    volumes:
+      - ./keys:/app/keys:ro          # RSA key pair (read-only)
+      - portal_data:/app/data         # SQLite database persistence
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  portal_data:
