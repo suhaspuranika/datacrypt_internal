@@ -15,6 +15,7 @@ class FeatureCode(str, enum.Enum):
     DELETION = "DELETION"
     AUDIT = "AUDIT"
     AI_CLASSIFICATION = "AI_CLASSIFICATION"
+    DB_MASKING = "DB_MASKING"
     # Legacy — kept for backward compatibility with existing DB rows
     BULK_UPLOAD = "BULK_UPLOAD"
     REPORTING = "REPORTING"
@@ -31,6 +32,7 @@ DEFAULT_FEATURES: dict[FeatureCode, bool] = {
     FeatureCode.DELETION: False,
     FeatureCode.AUDIT: True,
     FeatureCode.AI_CLASSIFICATION: False,
+    FeatureCode.DB_MASKING: False,
     FeatureCode.BULK_UPLOAD: False,
     FeatureCode.REPORTING: False,
 }
